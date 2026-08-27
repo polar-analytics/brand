@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polar logo assets</title>
+<meta name="description" content="Pick the right Polar logo file for your context and download it — SVG and PNG.">
+<link rel="icon" href="assets/symbol/polar-symbol-full-color.svg">
+<style>
+  :root{
+    --purple:#5433FB;
+    --purple-dark:#3f22d6;
+    --ink:#0d0d12;
+    --ink-soft:#5b5b6b;
+    --line:#e4e4ec;
+    --bg:#ffffff;
+    --bg-soft:#f6f6fa;
+    --dark:#12121a;
+    --radius:14px;
+    --max:1080px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  a{color:var(--purple)}
+
+  /* ---------- header ---------- */
+  header{border-bottom:1px solid var(--line);padding:56px 0 40px}
+  header img{height:44px;width:auto;display:block;margin-bottom:28px}
+  h1{font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
+  .lede{font-size:18px;color:var(--ink-soft);margin:0;max-width:60ch}
+
+  /* ---------- chooser ---------- */
+  section{padding:48px 0}
+  section+section{border-top:1px solid var(--line)}
+  h2{font-size:22px;letter-spacing:-.01em;margin:0 0 6px}
+  .sub{color:var(--ink-soft);margin:0 0 28px;max-width:65ch}
+
+  .steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:0;padding:0;list-style:none;counter-reset:s}
+  .steps li{
+    background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 20px 18px;counter-increment:s;
+  }
+  .steps li::before{
+    content:counter(s);display:grid;place-items:center;width:26px;height:26px;
+    border-radius:50%;background:var(--purple);color:#fff;font-size:13px;font-weight:600;
+    margin-bottom:12px;
+  }
+  .steps h3{margin:0 0 6px;font-size:15px}
+  .steps p{margin:0;font-size:14px;color:var(--ink-soft)}
+  .steps code{
+    background:#fff;border:1px solid var(--line);border-radius:5px;
+    padding:1px 5px;font-size:12.5px;color:var(--ink)
+  }
+
+  /* ---------- filter ---------- */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+  .filters button{
+    font:inherit;font-size:14px;cursor:pointer;
+    background:#fff;border:1px solid var(--line);color:var(--ink-soft);
+    padding:8px 14px;border-radius:999px;transition:.12s;
+  }
+  .filters button:hover{border-color:#c9c9d8;color:var(--ink)}
+  .filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+  /* ---------- cards ---------- */
+  .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+  .card{
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    display:flex;flex-direction:column;background:#fff;
+  }
+  .card[hidden]{display:none}
+  .preview{
+    min-height:150px;display:grid;place-items:center;padding:28px 24px;
+    border-bottom:1px solid var(--line);
+  }
+  .preview img{max-width:100%;max-height:86px;width:auto;height:auto;display:block}
+  .preview.lockup img{max-height:52px}
+  .preview.on-light{background:#fff}
+  .preview.on-soft{background:var(--bg-soft)}
+  .preview.on-dark{background:var(--dark)}
+
+  .card-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1;gap:10px}
+  .tag{
+    align-self:flex-start;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    padding:4px 8px;border-radius:5px;background:var(--bg-soft);color:var(--ink-soft);border:1px solid var(--line);
+  }
+  .tag.dark-tag{background:var(--dark);color:#fff;border-color:var(--dark)}
+  .card h3{margin:0;font-size:16px;letter-spacing:-.01em}
+  .use{margin:0;font-size:14px;color:var(--ink-soft);flex:1}
+  .fname{
+    margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:12px;color:var(--ink-soft);word-break:break-all;
+  }
+  .dl{display:flex;gap:8px;margin-top:2px}
+  .dl a{
+    flex:1;text-align:center;text-decoration:none;font-size:14px;font-weight:500;
+    padding:9px 10px;border-radius:9px;transition:.12s;
+  }
+  .dl a.primary{background:var(--purple);color:#fff}
+  .dl a.primary:hover{background:var(--purple-dark)}
+  .dl a.ghost{border:1px solid var(--line);color:var(--ink)}
+  .dl a.ghost:hover{border-color:#c9c9d8;background:var(--bg-soft)}
+  .dl small{display:block;font-weight:400;font-size:11px;opacity:.7}
+
+  /* ---------- rules ---------- */
+  .rules{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .rule{border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .rule h3{margin:0 0 10px;font-size:15px}
+  .rule ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink-soft)}
+  .rule li+li{margin-top:7px}
+  .rule.do h3::before{content:"✓ ";color:#1a9b62}
+  .rule.dont h3::before{content:"✕ ";color:#d3384a}
+
+  .swatch{display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;max-width:420px}
+  .swatch .chip{width:52px;height:52px;border-radius:10px;background:var(--purple);flex:none}
+  .swatch dl{margin:0;font-size:14px}
+  .swatch dt{font-weight:600}
+  .swatch dd{margin:2px 0 0;color:var(--ink-soft);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+
+  footer{border-top:1px solid var(--line);padding:32px 0 56px;font-size:14px;color:var(--ink-soft)}
+
+  @media (prefers-color-scheme:dark){
+    :root{--ink:#f2f2f7;--ink-soft:#a3a3b5;--line:#2a2a37;--bg:#0d0d12;--bg-soft:#16161f;--dark:#000}
+    .card,.filters button,.preview.on-light,.steps code{background:var(--bg-soft)}
+    .filters button[aria-pressed="true"]{background:#fff;border-color:#fff;color:#0d0d12}
+    .tag.dark-tag{background:#000;color:#fff;border-color:#33334a}
+    .preview.on-light{background:#fff}
+    .preview.on-soft{background:#e9e9f0}
+    .dl a.ghost:hover{background:#1e1e29}
+    .rule,.swatch,.steps li{background:var(--bg-soft)}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <img src="assets/lockup/polar-lockup-full-color.svg" alt="Polar">
+    <h1>Polar logo assets</h1>
+    <p class="lede">Find the right file for where you're putting it, then download it. Everything here is
+      approved for use — if none of these fit your situation, ask before improvising.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Which file do I need?</h2>
+    <p class="sub">Three questions get you there.</p>
+    <ol class="steps">
+      <li>
+        <h3>Is there room for the name?</h3>
+        <p>Yes → use the <strong>lockup</strong>. No, it's a tiny or square space (avatar, favicon, app icon)
+          → use the <strong>symbol</strong>.</p>
+      </li>
+      <li>
+        <h3>Light or dark background?</h3>
+        <p>Light → the standard versions. Dark → the <code>-on-dark</code> or <code>-white</code> versions.
+          Use the filter below to hide the ones that don't apply.</p>
+      </li>
+      <li>
+        <h3>Can it be in colour?</h3>
+        <p>Yes → <strong>full colour</strong>, always the first choice. No — one-colour print, engraving,
+          a partner's mono logo strip → <strong>black</strong> or <strong>white</strong>.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The lockup</h2>
+    <p class="sub">Symbol plus wordmark. This is the default logo — use it anywhere you have horizontal room.
+      Never redraw or re-space it; download the file.</p>
+
+    <div class="filters" role="group" aria-label="Filter assets by background">
+      <button type="button" data-filter="all" aria-pressed="true">Show all</button>
+      <button type="button" data-filter="light" aria-pressed="false">For light backgrounds</button>
+      <button type="button" data-filter="dark" aria-pressed="false">For dark backgrounds</button>
+    </div>
+
+    <div class="grid" id="grid">
+
+      <article class="card" data-bg="light">
+        <div class="preview lockup on-light">
+          <img src="assets/lockup/polar-lockup-full-color.svg" alt="Polar lockup, full colour, on a white background">
+        </div>
+        <div class="card-body">
+          <span class="tag">Light background</span>
+          <h3>Full colour</h3>
+          <p class="use">The primary logo. Use this unless you have a specific reason not to — website,
+            decks, docs, any white or light background.</p>
+          <p class="fname">polar-lockup-full-color</p>
+          <div class="dl">
+            <a class="primary" href="assets/lockup/polar-lockup-full-color.svg" download>SVG<small>Print &amp; web</small></a>
+            <a class="ghost" href="assets/lockup/polar-lockup-full-color.png" download>PNG<small>2124×760</small></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-bg="dark">
+        <div class="preview lockup on-dark">
+          <img src="assets/lockup/polar-lockup-full-color-on-dark.svg" alt="Polar lockup, full colour with white wordmark, on a dark background">
+        </div>
+        <div class="card-body">
+          <span class="tag dark-tag">Dark background</span>
+          <h3>Full colour on dark</h3>
+          <p class="use">Same as the primary logo but with a white wordmark. Use it on dark backgrounds and
+            dark-mode UI. Don't use it on light — the name will disappear.</p>
+          <p class="fname">polar-lockup-full-color-on-dark</p>
+          <div class="dl">
+            <a class="primary" href="assets/lockup/polar-lockup-full-color-on-dark.svg" download>SVG<small>Print &amp; web</small></a>
+            <a class="ghost" href="assets/lockup/polar-lockup-full-color-on-dark.png" download>PNG<small>2124×760</small></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-bg="light">
+        <div class="preview lockup on-light">
+          <img src="assets/lockup/polar-lockup-black.svg" alt="Polar lockup, all black, on a white background">
+        </div>
+        <div class="card-body">
+          <span class="tag">Light background</span>
+          <h3>Black</h3>
+          <p class="use">One colour, all black. For single-colour printing, faxes and forms, laser
+            engraving, or partner pages that require a mono logo.</p>
+          <p class="fname">polar-lockup-black</p>
+          <div class="dl">
+            <a class="primary" href="assets/lockup/polar-lockup-black.svg" download>SVG<small>Print &amp; web</small></a>
+            <a class="ghost" href="assets/lockup/polar-lockup-black.png" download>PNG<small>2124×760</small></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-bg="dark">
+        <div class="preview lockup on-dark">
+          <img src="assets/lockup/polar-lockup-white.svg" alt="Polar lockup, all white, on a dark background">
+        </div>
+        <div class="card-body">
+          <span class="tag dark-tag">Dark background</span>
+          <h3>White</h3>
+          <p class="use">One colour, all white — the mono version for dark backgrounds, photos, and
+            over-image placements. It's invisible on white, so check your background first.</p>
+          <p class="fname">polar-lockup-white</p>
+          <div class="dl">
+            <a class="primary" href="assets/lockup/polar-lockup-white.svg" download>SVG<small>Print &amp; web</small></a>
+            <a class="ghost" href="assets/lockup/polar-lockup-white.png" download>PNG<small>2124×760</small></a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The symbol</h2>
+    <p class="sub">The mark on its own, in a rounded square. Use it only where the lockup won't fit or the
+      name is already obvious: favicons, app icons, social avatars, slide corners, merch.</p>
+
+    <div class="grid">
+
+      <article class="card">
+        <div class="preview on-light">
+          <img src="assets/symbol/polar-symbol-full-color.svg" alt="Polar symbol, purple rounded square with white mark">
+        </div>
+        <div class="card-body">
+          <span class="tag">Any background</span>
+          <h3>Full colour</h3>
+          <p class="use">The default symbol. The purple tile is solid, so it works on light and dark alike —
+            reach for this first.</p>
+          <p class="fname">polar-symbol-full-color</p>
+          <div class="dl">
+            <a class="primary" href="assets/symbol/polar-symbol-full-color.svg" download>SVG<small>Print &amp; web</small></a>
+            <a class="ghost" href="assets/symbol/polar-symbol-full-color.png" download>PNG<small>1000×1000</small></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="preview on-light">
+          <img src="assets/symbol/polar-symbol-black.svg" alt="Polar symbol, black rounded square with the mark knocked out in white">
+        </div>
+        <div class="card-body">
+          <span class="tag">Light background</span>
+          <h3>Black</h3>
+          <p class="use">Solid black tile with the mark knocked out. For one-colour work on light
+            backgrounds.</p>
+          <p class="fname">polar-symbol-black</p>
+          <div class="dl">
+            <a class="primary" href="assets/symbol/polar-symbol-black.svg" download>SVG<small>Print &amp; web</small></a>
+            <a class="ghost" href="assets/symbol/polar-symbol-black.png" download>PNG<small>1000×1000</small></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="preview on-dark">
+          <img src="assets/symbol/polar-symbol-white.svg" alt="Polar symbol drawn in white outline on a dark background">
+        </div>
+        <div class="card-body">
+          <span class="tag dark-tag">Dark background</span>
+          <h3>White</h3>
+          <p class="use">Outlined tile and mark in white, with the background showing through. For
+            one-colour work on dark backgrounds — invisible on white.</p>
+          <p class="fname">polar-symbol-white</p>
+          <div class="dl">
+            <a class="primary" href="assets/symbol/polar-symbol-white.svg" download>SVG<small>Print &amp; web</small></a>
+            <a class="ghost" href="assets/symbol/polar-symbol-white.png" download>PNG<small>1000×1000</small></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="preview on-soft">
+          <img src="assets/symbol-square/polar-symbol-square-full-color.svg" alt="Polar symbol on a full-bleed square purple background with sharp corners">
+        </div>
+        <div class="card-body">
+          <span class="tag">Avatars &amp; app icons</span>
+          <h3>Full colour, square edges</h3>
+          <p class="use">Same mark, full-bleed square with sharp corners. Use this wherever the platform
+            crops or rounds the image itself — Slack, LinkedIn, X, GitHub, iOS app icons — so the corners
+            don't get clipped twice.</p>
+          <p class="fname">polar-symbol-square-full-color</p>
+          <div class="dl">
+            <a class="primary" href="assets/symbol-square/polar-symbol-square-full-color.svg" download>SVG<small>Print &amp; web</small></a>
+            <a class="ghost" href="assets/symbol-square/polar-symbol-square-full-color.png" download>PNG<small>1000×1000</small></a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>SVG or PNG?</h2>
+    <p class="sub">Take the SVG unless something won't accept it.</p>
+    <div class="rules">
+      <div class="rule">
+        <h3>SVG</h3>
+        <ul>
+          <li>Stays sharp at any size, from favicon to billboard</li>
+          <li>Small files — best for websites and apps</li>
+          <li>What a printer or designer will ask you for</li>
+          <li>Works in Figma, Illustrator, Google Slides, Keynote</li>
+        </ul>
+      </div>
+      <div class="rule">
+        <h3>PNG</h3>
+        <ul>
+          <li>Fixed size with a transparent background</li>
+          <li>Use it where SVG isn't accepted — some social uploads, email signatures, older tools</li>
+          <li>Scale it down, never up</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Ground rules</h2>
+    <p class="sub">Short list, and it covers nearly everything that goes wrong.</p>
+    <div class="rules">
+      <div class="rule do">
+        <h3>Do</h3>
+        <ul>
+          <li>Leave clear space around the logo — at least the height of the symbol on every side</li>
+          <li>Scale proportionally, and keep the lockup above roughly 100px wide on screen</li>
+          <li>Pick the variant that keeps contrast high against your background</li>
+          <li>Place it on a plain area of a photo, or use the white version over a darkened image</li>
+        </ul>
+      </div>
+      <div class="rule dont">
+        <h3>Don't</h3>
+        <ul>
+          <li>Stretch, squash, rotate, or outline it</li>
+          <li>Recolour it, add shadows or gradients, or apply effects</li>
+          <li>Rebuild the lockup by placing the symbol next to typed-out text</li>
+          <li>Put it on a busy background or a colour close to Polar purple</li>
+          <li>Screenshot it from this page — download the file</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Polar purple</h2>
+    <p class="sub">The one brand colour in these files. Black and white are the only other inks used.</p>
+    <div class="swatch">
+      <div class="chip" aria-hidden="true"></div>
+      <dl>
+        <dt>Polar Purple</dt>
+        <dd>HEX #5433FB · RGB 84 51 251</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Need a format that isn't here, or unsure whether your use is on-brand? Ask before you ship it.
+  </div>
+</footer>
+
+<script>
+  const buttons = document.querySelectorAll('.filters button');
+  const cards = document.querySelectorAll('#grid .card');
+  buttons.forEach(btn => btn.addEventListener('click', () => {
+    const filter = btn.dataset.filter;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    cards.forEach(card => {
+      card.hidden = filter !== 'all' && card.dataset.bg !== filter;
+    });
+  }));
+</script>
+
+</body>
+</html>
