@@ -1,60 +1,70 @@
-# Polar logo assets
+# Polar brand assets
 
-A static one-page site that helps people pick the right Polar logo file for their
-context and download it. Published with GitHub Pages.
+A single static page for downloading the Polar logo files. Published with GitHub Pages.
 
 ## Structure
 
 ```
-index.html                    the whole site — no build step, no dependencies
+index.html                the whole site — no build step, no dependencies
+make-zip.sh               rebuilds the "Download all" zip
+polar-brand-assets.zip    generated; do not edit by hand
 assets/
-  lockup/                     symbol + wordmark (the default logo)
-    polar-lockup-full-color.{svg,png}
-    polar-lockup-full-color-on-dark.{svg,png}
-    polar-lockup-black.{svg,png}
-    polar-lockup-white.{svg,png}
-  symbol/                     the mark alone, rounded square
+  wordmark/               symbol + name — the primary logo
+    polar-wordmark-full-color.{svg,png}
+    polar-wordmark-full-color-on-dark.{svg,png}
+    polar-wordmark-black.{svg,png}
+    polar-wordmark-white.{svg,png}
+  symbol/                 the mark alone, rounded corners
     polar-symbol-full-color.{svg,png}
     polar-symbol-black.{svg,png}
     polar-symbol-white.{svg,png}
-  symbol-square/              the mark alone, full-bleed square corners
-    polar-symbol-square-full-color.{svg,png}
+  app-icon/               the mark on a full-bleed square, sharp corners
+    polar-app-icon.{svg,png}
 ```
 
-## Naming convention
+## Naming
 
-`polar-<asset>-<ink>.<ext>`
+`polar-<asset>-<ink>.<ext>` — all lowercase, hyphen-separated, no spaces or special
+characters, so the names are safe in URLs, shells, and every design tool.
 
-| Part  | Values                                                       |
-|-------|--------------------------------------------------------------|
-| asset | `lockup`, `symbol`, `symbol-square`                          |
-| ink   | `full-color`, `full-color-on-dark`, `black`, `white`         |
-| ext   | `svg` (preferred), `png`                                     |
+| Part  | Values                                                |
+|-------|-------------------------------------------------------|
+| asset | `wordmark`, `symbol`, `app-icon`                      |
+| ink   | `full-color`, `full-color-on-dark`, `black`, `white`  |
+| ext   | `svg` (preferred), `png`                              |
 
-All lowercase, hyphen-separated, no spaces or special characters, so the names are
-safe in URLs, shells, and every design tool. PNGs are the 2x exports from Figma:
-2124×760 for lockups, 1000×1000 for symbols.
+The app icon has one variant, so it carries no ink suffix.
 
-Files renamed from the original Figma exports:
+Terminology follows [Linear's brand page](https://linear.app/brand): "wordmark" for the
+symbol-and-name combination, rather than the more obscure "lockup".
 
-| Original                              | Now                                     |
-|---------------------------------------|-----------------------------------------|
-| `lockup/Ink=Full Color`               | `lockup/polar-lockup-full-color`        |
-| `lockup/Ink=Full Color Negative`      | `lockup/polar-lockup-full-color-on-dark`|
-| `lockup/Ink=Monotone`                 | `lockup/polar-lockup-black`             |
-| `lockup/Ink=Monotone Negative`        | `lockup/polar-lockup-white`             |
-| `logo/Ink=Full Color`                 | `symbol/polar-symbol-full-color`        |
-| `logo/Ink=Monotone`                   | `symbol/polar-symbol-black`             |
-| `logo/Ink=Monotone Negative`          | `symbol/polar-symbol-white`             |
-| `square logo/🟣 Logo 1 Symbol Square` | `symbol-square/polar-symbol-square-full-color` |
+PNGs are the 2x Figma exports — 2124×760 for wordmarks, 1000×1000 for the symbol and
+app icon.
+
+<details>
+<summary>Mapping from the original Figma export names</summary>
+
+| Original                              | Now                                            |
+|---------------------------------------|------------------------------------------------|
+| `lockup/Ink=Full Color`               | `wordmark/polar-wordmark-full-color`           |
+| `lockup/Ink=Full Color Negative`      | `wordmark/polar-wordmark-full-color-on-dark`   |
+| `lockup/Ink=Monotone`                 | `wordmark/polar-wordmark-black`                |
+| `lockup/Ink=Monotone Negative`        | `wordmark/polar-wordmark-white`                |
+| `logo/Ink=Full Color`                 | `symbol/polar-symbol-full-color`               |
+| `logo/Ink=Monotone`                   | `symbol/polar-symbol-black`                    |
+| `logo/Ink=Monotone Negative`          | `symbol/polar-symbol-white`                    |
+| `square logo/🟣 Logo 1 Symbol Square` | `app-icon/polar-app-icon`                      |
+
+</details>
 
 ## Adding or updating an asset
 
-1. Export from Figma as SVG and 2x PNG.
-2. Name it to the convention above and drop it in the right `assets/` folder.
-3. Add a `<article class="card">` block in `index.html` — copy an existing one and
-   change the paths, heading, and the "when to use this" line.
-4. Commit and push to `main`; Pages redeploys automatically.
+1. Export from Figma as SVG and 2x PNG, named to the convention above, into the right
+   `assets/` folder.
+2. Add a `<figure>` in `index.html` — copy an adjacent one and change the paths and the
+   caption. Put it in a `.tile.dark` if it's a white or on-dark variant.
+3. Run `./make-zip.sh`.
+4. Commit and push to `main`.
 
 ## Local preview
 
@@ -66,6 +76,5 @@ Then open http://localhost:8000.
 
 ## Publishing
 
-Push to `main`, then in the repo on GitHub: **Settings → Pages → Source: Deploy from
-a branch → `main` / `(root)`**. `.nojekyll` is present so Pages serves the files
-as-is.
+Push to `main`, then on GitHub: **Settings → Pages → Source: Deploy from a branch →
+`main` / `(root)`**. `.nojekyll` is present so Pages serves the files as-is.
